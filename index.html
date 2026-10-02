@@ -3,700 +3,425 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicholas Corcoran — Application Developer</title>
-<meta name="description" content="Nicholas Corcoran — Jr. Application Developer at Process Integration Inc. C#, WPF, and .NET for controls and automation; C++ telemetry tooling at NASA Wallops.">
+<title>Nicholas Corcoran | Application Developer</title>
+<meta name="description" content="Nicholas Corcoran is a junior application developer at Process Integration Inc, building C#, WPF, and .NET applications for controls and automation contracts. Previously built C++ telemetry tools at NASA Wallops Flight Facility.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{
-  --bg:#0b0b0c;
-  --panel:#111114;
-  --line:#232327;
-  --line2:#33333a;
-  --dim:#65656e;
-  --mid:#a7a7b1;
-  --fg:#ededf1;
-  --hi:#ffffff;
-  /* portal pair — the only two accents on the page */
-  --orange:#ff8f3c;
-  --blue:#4fb0ff;
-  --orange-dim:rgba(255,143,60,.38);
-  --blue-dim:rgba(79,176,255,.38);
+:root {
+  color-scheme: dark;
+  --bg: #0f1114;
+  --panel: #15181c;
+  --panel-2: #1a1e23;
+  --ink: #e9e7e2;
+  --soft: #c4c1bb;
+  --muted: #8d939b;
+  --rule: #262a30;
+  --blue: #5eb3ff;
+  --orange: #ff9a3d;
+  --orange-a: rgba(255, 154, 61, .14);
+  --serif: "Source Serif 4", "Source Serif Pro", Charter, Cambria, Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--soft);
+  font-family: var(--serif); font-size: 1.0625rem; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 { color: var(--ink); font-weight: 600; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+a { color: var(--blue); text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 2px; }
+::selection { background: rgba(255, 154, 61, .35); color: #fff; }
+
+/* Two portal glows behind the page: blue upper left, orange lower right */
+.glow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.glow::before, .glow::after {
+  content: ""; position: absolute; width: 46vw; height: 70vh; border-radius: 50%;
+  filter: blur(90px); opacity: .5;
+}
+.glow::before { left: -16vw; top: -18vh; background: radial-gradient(closest-side, rgba(94,179,255,.32), transparent); }
+.glow::after  { right: -18vw; bottom: -24vh; background: radial-gradient(closest-side, rgba(255,154,61,.26), transparent); }
+
+.shell {
+  position: relative; z-index: 1;
+  max-width: 76rem; margin: 0 auto; padding: 0 2.5rem;
+  display: grid; grid-template-columns: 22rem minmax(0, 1fr); gap: 5rem;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
-html{font-size:15px;scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--mid);
-  font-family:'IBM Plex Sans',system-ui,sans-serif;
-  font-weight:300;
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
+/* ---------- Sidebar ---------- */
+.side {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; padding: 5.5rem 0 3rem;
 }
-a{color:inherit}
-h1,h2,h3,h4{font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:300;line-height:1.2;color:var(--fg)}
-strong{font-weight:500;color:var(--fg)}
+.portal { display: flex; gap: 6px; margin-bottom: 1.75rem; }
+.portal span { width: 34px; height: 12px; border-radius: 50%; border: 2px solid var(--blue); box-shadow: 0 0 14px rgba(94,179,255,.55); }
+.portal span + span { border-color: var(--orange); box-shadow: 0 0 14px rgba(255,154,61,.55); }
+h1 { font-size: 3.1rem; line-height: 1.02; letter-spacing: -.015em; }
+.title { margin-top: 1rem; font-size: 1.2rem; color: var(--ink); }
+.title strong { font-weight: 600; color: var(--orange); }
+.where { margin-top: .25rem; font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; }
+.pitch { margin-top: 1.4rem; max-width: 21rem; }
 
-.mono{
-  font-family:'IBM Plex Mono',ui-monospace,monospace;
-  text-transform:uppercase;letter-spacing:.16em;
-  font-size:.7rem;font-weight:400;color:var(--dim);
+.nav { list-style: none; padding: 0; margin-top: 2.75rem; }
+.nav a {
+  display: flex; align-items: center; gap: .9rem; padding: .4rem 0;
+  font-family: var(--mono); font-size: .8rem; color: var(--muted); transition: color .2s;
 }
+.nav a::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; transition: width .25s, background .25s; }
+.nav a:hover, .nav a.active { color: var(--ink); }
+.nav a:hover::before, .nav a.active::before { width: 3.5rem; background: var(--orange); }
 
-.wrap{max-width:900px;margin:0 auto;padding:0 28px}
-
-/* ---------- nav ---------- */
-header{
-  position:fixed;top:0;left:0;right:0;z-index:60;
-  background:rgba(11,11,12,.74);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
+.links { list-style: none; padding: 0; margin-top: auto; display: flex; flex-wrap: wrap; gap: .6rem; }
+.links a {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .75rem;
+  border: 1px solid var(--rule); border-radius: 6px; background: rgba(255,255,255,.02);
+  font-family: var(--mono); font-size: .74rem; color: var(--soft); transition: border-color .2s, color .2s, transform .2s;
 }
-.nav-inner{
-  max-width:900px;margin:0 auto;padding:0 28px;
-  height:56px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+.links a:hover { border-color: rgba(94,179,255,.55); color: #fff; transform: translateY(-1px); }
+.links svg { width: 15px; height: 15px; fill: currentColor; }
+
+/* ---------- Main column ---------- */
+main { padding: 5.5rem 0 4rem; }
+section { scroll-margin-top: 2rem; }
+section + section { margin-top: 5.5rem; }
+.label {
+  display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem;
+  font-family: var(--mono); font-size: .78rem; color: var(--orange); letter-spacing: .04em;
 }
-.brand{
-  font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--fg);text-decoration:none;font-weight:500;flex:none;
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--rule), transparent); }
+section:nth-of-type(odd) .label { color: var(--blue); }
+h2 { font-size: 1.85rem; line-height: 1.2; margin-bottom: 1.75rem; letter-spacing: -.01em; }
+
+/* Highlights */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.stat { background: var(--panel); padding: 1.4rem 1.2rem; }
+.stat b { display: block; font-family: var(--mono); font-weight: 500; font-size: 1.7rem; line-height: 1.1; color: var(--blue); }
+.stat:nth-child(even) b { color: var(--orange); }
+.stat span { display: block; margin-top: .55rem; font-size: .88rem; line-height: 1.4; color: var(--muted); }
+
+/* Experience timeline */
+.timeline { list-style: none; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: .6rem; bottom: .6rem; width: 2px; background: linear-gradient(var(--orange), var(--blue)); opacity: .45; }
+.job { position: relative; padding-left: 2.25rem; }
+.job + .job { margin-top: 2.75rem; }
+.job::before {
+  content: ""; position: absolute; left: 0; top: .45rem; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--blue);
 }
-nav ul{display:flex;gap:26px;list-style:none}
-nav a{
-  position:relative;text-decoration:none;display:block;white-space:nowrap;
-  font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--dim);transition:color .2s ease;
+.job.now::before { border-color: var(--orange); box-shadow: 0 0 0 4px var(--orange-a), 0 0 16px rgba(255,154,61,.6); }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1.5rem; align-items: baseline; }
+.job-head h3 { font-size: 1.2rem; }
+.when { font-family: var(--mono); font-size: .78rem; color: var(--orange); white-space: nowrap; }
+.org { color: var(--ink); margin-top: .15rem; }
+.org span { color: var(--muted); }
+.bullets { margin-top: .8rem; padding-left: 1.1rem; }
+.bullets li + li { margin-top: .4rem; }
+.bullets li::marker { color: var(--orange); }
+
+/* Project cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.card {
+  position: relative; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 1.5rem 1.5rem 1.35rem; transition: border-color .25s, transform .25s, box-shadow .25s;
 }
-nav a::after{
-  content:"";position:absolute;left:0;bottom:-7px;height:1px;width:0;
-  background:var(--orange);transition:width .25s ease;
+.card::before {
+  content: ""; position: absolute; left: 1.5rem; right: 1.5rem; top: -1px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--orange)); opacity: 0; transition: opacity .25s;
 }
-nav a:hover,nav a:focus-visible{color:var(--fg)}
-nav a:hover::after,nav a:focus-visible::after{width:100%}
-nav a.active{color:var(--fg)}
-nav a.active::after{width:100%}
+.card:hover { transform: translateY(-3px); border-color: #343a42; box-shadow: 0 14px 34px -18px rgba(0,0,0,.8); }
+.card:hover::before { opacity: 1; }
+.tag { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.tag.live { color: var(--orange); }
+.tag.live::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: .45rem; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px var(--orange); animation: pulse 2.2s ease-in-out infinite; vertical-align: 1px; }
+@keyframes pulse { 50% { opacity: .35; } }
+.card h3 { font-size: 1.15rem; margin: .45rem 0 .2rem; line-height: 1.3; }
+.card .bullets { font-size: .97rem; margin-bottom: 1.1rem; }
+.card .chips { margin-top: auto; }
 
-/* ---------- sections ---------- */
-section{padding:78px 0;border-top:1px solid var(--line);scroll-margin-top:57px}
-#index{border-top:none;padding-top:132px;padding-bottom:64px}
-
-.kicker{display:flex;align-items:center;gap:16px;margin-bottom:36px}
-.kicker span{
-  font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--dim);white-space:nowrap;
-  display:inline-flex;align-items:center;gap:11px;
+/* Chips */
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem;
+  border: 1px solid var(--rule); border-radius: 5px; background: rgba(255,255,255,.025);
+  font-family: var(--mono); font-size: .72rem; color: var(--soft); transition: border-color .2s, color .2s;
 }
-.kicker span::before{content:"";width:7px;height:7px;background:var(--orange);flex:none}
-.kicker.k-blue span::before{background:var(--blue)}
-.kicker::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
+.chip i { font-size: 15px; color: var(--muted); transition: color .2s, transform .2s; }
+.chip:hover { border-color: rgba(94,179,255,.5); color: #fff; }
+.chip:hover i { color: var(--blue); transform: translateY(-1px); }
 
-/* ---------- hero ---------- */
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:26px}
-h1{font-size:clamp(2.5rem,7vw,3.9rem);letter-spacing:-.02em;line-height:1.02;margin-bottom:22px}
-.lede{font-size:1.08rem;max-width:62ch;color:var(--mid)}
-.lede em{font-style:normal;color:var(--fg);border-bottom:1px solid var(--orange-dim);padding-bottom:1px}
+/* Skills */
+.skills { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.skills > div { background: var(--panel); padding: 1.15rem 1.3rem; display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; align-items: start; }
+.skills dt { font-family: var(--mono); font-size: .76rem; color: var(--blue); padding-top: .3rem; }
+.skills > div:nth-child(even) dt { color: var(--orange); }
 
-/* signature: one draw-on telemetry trace, blue to orange */
-.trace{margin:44px 0 0;border:1px solid var(--line);background:var(--panel)}
-.trace svg{display:block;width:100%;height:132px}
-.trace .grid-line{stroke:var(--line);stroke-width:1}
-.trace .sig{fill:none;stroke:url(#tg);stroke-width:1.2;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
-.trace-foot{display:flex;flex-wrap:wrap;gap:6px 26px;border-top:1px solid var(--line);padding:11px 18px}
+/* Education */
+.box { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 1.5rem 1.6rem; }
+.sub { font-family: var(--mono); font-size: .76rem; color: var(--blue); margin: 1.3rem 0 .6rem; }
+.box > .sub:first-child { margin-top: 0; }
+.honor { display: inline-block; margin-left: .5rem; padding: .05rem .5rem; border: 1px solid rgba(255,154,61,.45); border-radius: 4px; font-family: var(--mono); font-size: .7rem; font-weight: 400; color: var(--orange); vertical-align: 3px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.1rem; }
+.pair .bullets { margin-top: 0; font-size: .97rem; }
+.sub.orange { color: var(--orange); }
 
-/* ---------- seam grids ---------- */
-.seam{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
-.seam>*{background:var(--panel)}
+footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .74rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 
-.stats{grid-template-columns:repeat(4,1fr)}
-.stat{padding:26px 22px}
-.stat .num{
-  display:block;font-family:'IBM Plex Mono',monospace;font-weight:400;
-  font-size:1.85rem;letter-spacing:-.01em;line-height:1.1;margin-bottom:12px;color:var(--fg);
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 64rem) {
+  .shell { grid-template-columns: 1fr; gap: 0; padding: 0 1.5rem; }
+  .side { position: static; height: auto; padding: 4rem 0 0; }
+  .nav { display: none; }
+  .links { margin-top: 2rem; }
+  main { padding-top: 4rem; }
 }
-.stat:nth-child(odd) .num{color:var(--blue)}
-.stat:nth-child(even) .num{color:var(--orange)}
-.stat .cap{
-  font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.15em;
-  text-transform:uppercase;color:var(--dim);line-height:1.6;display:block;
+@media (max-width: 44rem) {
+  body { font-size: 1rem; }
+  .shell { padding: 0 1.15rem; }
+  h1 { font-size: 2.5rem; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .cards, .pair { grid-template-columns: 1fr; }
+  .skills > div { grid-template-columns: 1fr; gap: .6rem; }
+  section + section { margin-top: 4rem; }
 }
-
-/* ---------- entries ---------- */
-.entry{display:grid;grid-template-columns:184px 1fr;gap:30px;padding:32px 0;border-top:1px solid var(--line)}
-.entry:first-of-type{border-top:none;padding-top:0}
-.entry-meta span{display:block;margin-bottom:5px}
-.entry h3{font-size:1.18rem;margin-bottom:3px}
-.role-org{
-  font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.15em;
-  text-transform:uppercase;color:var(--mid);margin-bottom:15px;
-  display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }
-.list{list-style:none;margin-top:2px}
-.list li{position:relative;padding-left:23px;margin-bottom:9px}
-.list li:last-child{margin-bottom:0}
-.list li::before{content:"—";position:absolute;left:0;top:0;color:var(--dim)}
-
-/* ---------- tags ---------- */
-.tag-now,.tbd{
-  display:inline-block;padding:4px 9px;font-family:'IBM Plex Mono',monospace;
-  font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;
-}
-.tag-now{border:1px solid var(--orange-dim);color:var(--orange)}
-.tbd{border:1px solid var(--line);color:var(--dim)}
-
-/* ---------- chips ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
-.chip{
-  display:inline-flex;align-items:center;gap:8px;
-  border:1px solid var(--line);padding:6px 11px;
-  font-family:'IBM Plex Mono',monospace;font-size:.63rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--mid);
-  transition:border-color .2s ease,color .2s ease;
-}
-a.chip{text-decoration:none}
-.chip i{font-size:15px;line-height:1;color:var(--dim);transition:color .2s ease,transform .2s ease}
-.chip:hover,.chip:focus-visible{border-color:var(--blue-dim);color:var(--fg)}
-.chip:hover i,.chip:focus-visible i{color:var(--blue);transform:translateY(-1px)}
-
-/* ---------- projects ---------- */
-.projects{grid-template-columns:1fr 1fr}
-.proj{padding:28px 26px}
-.proj h3{font-size:1.1rem;margin-bottom:8px;line-height:1.3}
-.proj .status{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-
-/* ---------- stack ---------- */
-.stack-row{padding:24px 26px}
-.stack-row h4{
-  font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:15px;
-}
-.stack-row .chips{margin-top:0}
-
-/* ---------- education ---------- */
-.edu-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:baseline;margin-bottom:22px}
-.edu-head h3{font-size:1.18rem}
-.edu-head .role-org{margin-bottom:0}
-
-/* ---------- contact ---------- */
-.icon-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.icon-chip{
-  display:inline-flex;align-items:center;gap:11px;text-decoration:none;
-  border:1px solid var(--line);padding:12px 16px;color:var(--mid);
-  font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.15em;
-  text-transform:uppercase;transition:border-color .2s ease,color .2s ease;
-}
-.icon-chip svg{width:15px;height:15px;fill:currentColor;flex:none;transition:transform .2s ease,color .2s ease}
-.icon-chip:hover,.icon-chip:focus-visible{border-color:var(--blue-dim);color:var(--fg)}
-.icon-chip:hover svg,.icon-chip:focus-visible svg{transform:translateY(-2px);color:var(--hi)}
-
-footer{border-top:1px solid var(--line);padding:30px 0 46px}
-.foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
-
-a:focus-visible,.chip:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
-
-/* ---------- scroll reveal ---------- */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.reveal.is-in{opacity:1;transform:none}
-
-/* ---------- responsive ---------- */
-@media (max-width:820px){
-  .projects{grid-template-columns:1fr}
-}
-@media (max-width:760px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .entry{grid-template-columns:1fr;gap:14px}
-  .brand{display:none}
-  .nav-inner{justify-content:flex-start;padding:0 18px}
-  nav{width:100%}
-  nav ul{gap:18px;overflow-x:auto;scrollbar-width:none}
-  nav ul::-webkit-scrollbar{display:none}
-  nav a{letter-spacing:.14em}
-}
-@media (max-width:460px){
-  .stats{grid-template-columns:1fr}
-  nav a{font-size:.6rem;letter-spacing:.1em}
-}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-  .reveal{opacity:1;transform:none}
-  .trace .sig{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+@media print {
+  .glow, .nav, .portal { display: none; }
+  .shell { display: block; }
+  .side { position: static; height: auto; padding: 0 0 2rem; }
+  main { padding-top: 0; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .card, .job, .skills > div { break-inside: avoid; }
 }
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
 
-<header>
-  <div class="nav-inner">
-    <a class="brand" href="#index">N. Corcoran</a>
-    <nav>
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+<div class="shell">
+
+<header class="side">
+  <div class="portal" aria-hidden="true"><span></span><span></span></div>
+  <h1>Nicholas Corcoran</h1>
+  <p class="title">Jr. Application Developer at <strong>Process Integration Inc</strong></p>
+  <p class="where">Salisbury, Maryland</p>
+  <p class="pitch">I build C# and WPF applications on .NET for controls and automation contracts: operator interfaces, process coordination logic, and the SQL underneath them.</p>
+
+  <nav aria-label="Sections">
+    <ul class="nav">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </nav>
+
+  <ul class="links">
+    <li><a href="mailto:ncorcoran771@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 4.8-8-4.8V6l8 4.8L20 6z"/></svg>Email</a></li>
+    <li><a href="https://github.com/ncorcoran771" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.09 1.79 1.2 1.790 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.4-1.28.74-1.57-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></li>
+    <li><a href="https://linkedin.com/in/nicholas-corcoran1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 21h5.16V9.2H2.4zm7.42-11.8H14.8v1.62h.07c.69-1.24 2.37-2.55 4.88-2.55 5.22 0 6.18 3.3 6.18 7.6V21h-5.15v-5.9c0-1.4-.03-3.22-2.04-3.22-2.05 0-2.36 1.53-2.36 3.11V21H9.82z"/></svg>LinkedIn</a></li>
+    <li><a href="tel:+14102926293"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1z"/></svg>410-292-6293</a></li>
+  </ul>
 </header>
 
 <main>
 
-<!-- ============ HERO ============ -->
-<section id="index">
-  <div class="wrap">
-    <div class="hero-meta">
-      <span class="mono">Salisbury, MD</span>
-      <span class="mono">Jr. Application Developer</span>
-      <span class="mono">Process Integration Inc</span>
+  <section class="reveal" aria-label="Highlights">
+    <div class="stats">
+      <div class="stat"><b data-count="20000" data-suffix="+">20,000+</b><span>Telemetry logs processed at millisecond speed at NASA</span></div>
+      <div class="stat"><b data-count="36.9" data-suffix="%">36.9%</b><span>Precision gain in oyster health classification</span></div>
+      <div class="stat"><b data-count="10000" data-suffix="+">10,000+</b><span>Swimmers, events, and meets tracked in one web app</span></div>
+      <div class="stat"><b data-count="20" data-suffix="%">20%</b><span>Server cost cut by a SharePoint migration</span></div>
     </div>
+  </section>
 
-    <h1>Nicholas Corcoran</h1>
-
-    <p class="lede">
-      I write <em>C# and WPF applications on .NET</em> for controls and automation contracts —
-      operator interfaces, system-level logic for process coordination, and the SQL underneath them.
-      Before that I built C++ telemetry tooling for flight termination systems at NASA Wallops.
-    </p>
-
-    <div class="trace">
-      <svg viewBox="0 0 900 120" preserveAspectRatio="none" role="img"
-           aria-label="Static illustration of a flight termination telemetry trace: a flat baseline, a stepped rise, a peak, and a return to baseline.">
-        <defs>
-          <linearGradient id="tg" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#4fb0ff"/>
-            <stop offset="0.52" stop-color="#e9e9ef"/>
-            <stop offset="1" stop-color="#ff8f3c"/>
-          </linearGradient>
-        </defs>
-        <line class="grid-line" x1="0" y1="30" x2="900" y2="30"/>
-        <line class="grid-line" x1="0" y1="60" x2="900" y2="60"/>
-        <line class="grid-line" x1="0" y1="90" x2="900" y2="90"/>
-        <line class="grid-line" x1="150" y1="0" x2="150" y2="120"/>
-        <line class="grid-line" x1="300" y1="0" x2="300" y2="120"/>
-        <line class="grid-line" x1="450" y1="0" x2="450" y2="120"/>
-        <line class="grid-line" x1="600" y1="0" x2="600" y2="120"/>
-        <line class="grid-line" x1="750" y1="0" x2="750" y2="120"/>
-        <path class="sig" id="sig" d="M0,88 L22,88 L30,86 L48,86 L56,89 L78,89 L86,87 L108,87 L116,90 L140,90 L148,84 L170,84 L178,88 L200,88 L208,86 L232,86 L240,89 L262,89 L270,58 L292,58 L300,54 L322,54 L330,60 L352,60 L358,55 L380,55 L388,58 L410,58 L418,52 L440,52 L448,57 L470,57 L478,30 L500,30 L508,14 L530,14 L538,22 L560,22 L568,18 L590,18 L598,46 L620,46 L628,42 L650,42 L658,48 L680,48 L686,44 L708,44 L716,70 L738,70 L746,66 L768,66 L776,72 L798,72 L806,68 L828,68 L836,88 L900,88"/>
-      </svg>
-      <div class="trace-foot">
-        <span class="mono">FTU log stream</span>
-        <span class="mono">20,000+ records</span>
-        <span class="mono">Millisecond-level parse</span>
-        <span class="mono">C++ / MISRA</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ NUMBERS ============ -->
-<section id="numbers">
-  <div class="wrap reveal">
-    <div class="kicker"><span>Selected numbers</span></div>
-    <div class="seam stats">
-      <div class="stat">
-        <span class="num">20,000+</span>
-        <span class="cap">Telemetry logs parsed<br>at millisecond speed</span>
-      </div>
-      <div class="stat">
-        <span class="num">36.9%</span>
-        <span class="cap">Precision gain over prior<br>oyster-health CV work</span>
-      </div>
-      <div class="stat">
-        <span class="num">10,000+</span>
-        <span class="cap">Swimmers, events, and meets<br>tracked in one web app</span>
-      </div>
-      <div class="stat">
-        <span class="num">20%</span>
-        <span class="cap">Server cost reduction<br>after SharePoint migration</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WORK ============ -->
-<section id="work">
-  <div class="wrap reveal">
-    <div class="kicker k-blue"><span>Experience</span></div>
-
-    <article class="entry">
-      <div class="entry-meta">
-        <span class="mono">June 2026 — Present</span>
-        <span class="mono">Princess Anne, MD</span>
-      </div>
-      <div>
-        <h3>Jr. Application Developer</h3>
-        <div class="role-org">Process Integration Inc <span class="tag-now">Current</span></div>
-        <ul class="list">
+  <section id="experience" class="reveal">
+    <p class="label">Experience</p>
+    <h2>Where I've worked</h2>
+    <ol class="timeline">
+      <li class="job now">
+        <div class="job-head"><h3>Jr. Application Developer</h3><span class="when">June 2026 – Present</span></div>
+        <p class="org">Process Integration Inc <span>· Princess Anne, Maryland</span></p>
+        <ul class="bullets">
           <li>Develop C# applications in WPF on the .NET framework for controls and automation contracts.</li>
           <li>Write system-level logic for process coordination and the operator interfaces that sit on top of it.</li>
-          <li>Trained on dynamic and transactional SQL, MS SQL Server, and SSMS for application data work.</li>
+          <li>Trained on dynamic and transactional SQL, Microsoft SQL Server, and SSMS for application data work.</li>
           <li>Trained on Ignition SCADA software for plant-floor monitoring and control.</li>
         </ul>
-      </div>
-    </article>
-
-    <article class="entry">
-      <div class="entry-meta">
-        <span class="mono">June 2025 — Aug. 2025</span>
-        <span class="mono">Wallops Island, VA</span>
-      </div>
-      <div>
-        <h3>Software Engineering &amp; Web Development Intern</h3>
-        <div class="role-org">NASA Wallops Flight Facility</div>
-        <ul class="list">
+      </li>
+      <li class="job">
+        <div class="job-head"><h3>Software Engineering &amp; Web Development Intern</h3><span class="when">June – Aug. 2025</span></div>
+        <p class="org">NASA Wallops Flight Facility <span>· Wallops Island, Virginia</span></p>
+        <ul class="bullets">
           <li>Engineered a Flight Termination Unit log analysis tool in C++ for the Rocket Lab Electron rocket, reaching millisecond-level processing of 20,000+ telemetry logs; used MISRA and PowerShell unit testing.</li>
           <li>Created a domain-specific language with a custom tokenizer and parser to make log analysis configurable.</li>
           <li>Executed a multi-terabyte data migration to Microsoft SharePoint and built several sites, cutting server costs 20% while improving collaboration and scalability.</li>
           <li>Modernized the WFF Safety and Mission Assurance Division website, improving SEO, accessibility, and UX.</li>
         </ul>
-      </div>
-    </article>
-
-    <article class="entry">
-      <div class="entry-meta">
-        <span class="mono">Sept. 2025 — May 2026</span>
-        <span class="mono">Salisbury, MD</span>
-      </div>
-      <div>
-        <h3>Math and Computer Science Tutor</h3>
-        <div class="role-org">Salisbury University</div>
-        <ul class="list">
-          <li>Tutored students in core CS and math courses: Calculus I/II, Discrete Math, and Programming.</li>
-          <li>Broke down concepts for students at different levels — communication, critical thinking, and problem solving in practice.</li>
+      </li>
+      <li class="job">
+        <div class="job-head"><h3>Math and Computer Science Tutor</h3><span class="when">Sept. 2025 – May 2026</span></div>
+        <p class="org">Salisbury University</p>
+        <ul class="bullets">
+          <li>Tutored students in core computer science and math courses: Calculus I and II, Discrete Math, and Programming.</li>
+          <li>Explained concepts to students at different levels of experience.</li>
         </ul>
-      </div>
-    </article>
-  </div>
-</section>
+      </li>
+    </ol>
+  </section>
 
-<!-- ============ PROJECTS ============ -->
-<section id="projects">
-  <div class="wrap reveal">
-    <div class="kicker"><span>Technical projects</span></div>
-
-    <div class="seam projects">
-
-      <article class="proj">
+  <section id="projects" class="reveal">
+    <p class="label">Projects</p>
+    <h2>Things I've built</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="tag live">In progress · Salisbury Zoo</span>
         <h3>Zoo Animal Management System</h3>
-        <div class="status">
-          <span class="mono">Salisbury Zoo</span>
-          <span class="tag-now">In progress</span>
-        </div>
-        <ul class="list">
-          <li>Leading full-stack development to manage animal records and centralize documentation.</li>
-          <li>Designed the PostgreSQL schema and the backend API for CRUD operations; wrote the documentation the team works from.</li>
-          <li>Building an internal request and messaging system so animal health documentation goes paperless.</li>
+        <ul class="bullets">
+          <li>Leading full-stack development of a system to manage animal records and centralize documentation.</li>
+          <li>Designed the PostgreSQL schema and backend API; wrote the documentation the team works from.</li>
+          <li>Building an internal request and messaging system so animal health records go paperless.</li>
         </ul>
-        <div class="chips">
-          <span class="chip"><i class="devicon-react-original" aria-hidden="true"></i>React</span>
-          <span class="chip"><i class="devicon-tailwindcss-original" aria-hidden="true"></i>TailwindCSS</span>
-          <span class="chip"><i class="devicon-postgresql-plain" aria-hidden="true"></i>PostgreSQL</span>
-          <span class="chip"><i class="devicon-fastapi-plain" aria-hidden="true"></i>FastAPI</span>
-          <span class="chip"><i class="devicon-python-plain" aria-hidden="true"></i>Python</span>
-        </div>
+        <div class="chips"><span class="chip"><i class="devicon-react-original"></i>React</span><span class="chip"><i class="devicon-tailwindcss-original"></i>Tailwind CSS</span><span class="chip"><i class="devicon-postgresql-plain"></i>PostgreSQL</span><span class="chip"><i class="devicon-fastapi-plain"></i>FastAPI</span><span class="chip"><i class="devicon-python-plain"></i>Python</span></div>
       </article>
-
-      <article class="proj">
+      <article class="card">
+        <span class="tag">Undergraduate research</span>
         <h3>Oyster Health Classification</h3>
-        <div class="status">
-          <span class="mono">Undergraduate ML research</span>
-          <span class="tbd">Paper — tbd</span>
-        </div>
-        <ul class="list">
+        <ul class="bullets">
           <li>Built a YOLOv8 computer vision model on CUDA to classify oyster health in low-visibility water.</li>
-          <li>Improved precision by 36.9% and raised mAP and accuracy metrics by 20% over prior work.</li>
-          <li>Raised dataset quality with augmentation — rescaling and Gaussian blur among them.</li>
+          <li>Improved precision by 36.9% and raised mAP and accuracy by 20% over prior work.</li>
+          <li>Augmented the training data with rescaling, Gaussian blur, and other techniques.</li>
         </ul>
-        <div class="chips">
-          <span class="chip"><i class="devicon-pytorch-original" aria-hidden="true"></i>PyTorch</span>
-          <span class="chip">CUDA</span>
-          <span class="chip">YOLOv8</span>
-          <span class="chip">Roboflow</span>
-        </div>
+        <div class="chips"><span class="chip"><i class="devicon-pytorch-original"></i>PyTorch</span><span class="chip">CUDA</span><span class="chip">YOLOv8</span><span class="chip">Roboflow</span></div>
+        <!-- Add a link to the paper here once it is published. -->
       </article>
-
-      <article class="proj">
-        <h3>KnowYourUni — Educational Analytics</h3>
-        <div class="status">
-          <span class="mono">HackUMBC submission</span>
-          <span class="tbd">Repo — tbd</span>
-        </div>
-        <ul class="list">
-          <li>Developed an educational analytics platform as a HackUMBC hackathon submission.</li>
+      <article class="card">
+        <span class="tag">HackUMBC hackathon</span>
+        <h3>KnowYourUni</h3>
+        <ul class="bullets">
+          <li>Developed an educational analytics platform as a hackathon submission.</li>
           <li>Designed a cloud-based knowledge graph on Neo4j AuraDB.</li>
-          <li>Built FastAPI endpoints executing Cypher queries behind an interactive D3.js visualization.</li>
+          <li>Built FastAPI endpoints running Cypher queries behind an interactive D3.js visualization.</li>
         </ul>
-        <div class="chips">
-          <span class="chip"><i class="devicon-neo4j-plain" aria-hidden="true"></i>Neo4j AuraDB</span>
-          <span class="chip"><i class="devicon-typescript-plain" aria-hidden="true"></i>TypeScript</span>
-          <span class="chip"><i class="devicon-react-original" aria-hidden="true"></i>React</span>
-          <span class="chip"><i class="devicon-d3js-plain" aria-hidden="true"></i>D3.js</span>
-          <span class="chip"><i class="devicon-fastapi-plain" aria-hidden="true"></i>FastAPI</span>
-          <span class="chip"><i class="devicon-python-plain" aria-hidden="true"></i>Python</span>
-        </div>
+        <div class="chips"><span class="chip"><i class="devicon-neo4j-plain"></i>Neo4j</span><span class="chip"><i class="devicon-typescript-plain"></i>TypeScript</span><span class="chip"><i class="devicon-react-original"></i>React</span><span class="chip"><i class="devicon-d3js-plain"></i>D3.js</span><span class="chip"><i class="devicon-fastapi-plain"></i>FastAPI</span></div>
       </article>
-
-      <article class="proj">
-        <h3>College Swimming Recruitment Web App</h3>
-        <div class="status">
-          <span class="mono">Full-stack</span>
-          <span class="tbd">Repo — tbd</span>
-        </div>
-        <ul class="list">
+      <article class="card">
+        <span class="tag">Full-stack web app</span>
+        <h3>College Swimming Recruitment</h3>
+        <ul class="bullets">
           <li>Developed a full-stack web application tracking 10,000+ swimmers, events, and meets.</li>
-          <li>Implemented automated data collection with Python, Selenium, and BeautifulSoup4.</li>
+          <li>Automated data collection with Python, Selenium, and Beautiful Soup.</li>
         </ul>
-        <div class="chips">
-          <span class="chip"><i class="devicon-mysql-original" aria-hidden="true"></i>MySQL</span>
-          <span class="chip"><i class="devicon-python-plain" aria-hidden="true"></i>Python</span>
-          <span class="chip"><i class="devicon-php-plain" aria-hidden="true"></i>PHP</span>
-          <span class="chip"><i class="devicon-html5-plain" aria-hidden="true"></i>HTML5</span>
-          <span class="chip"><i class="devicon-css3-plain" aria-hidden="true"></i>CSS3</span>
-          <span class="chip"><i class="devicon-javascript-plain" aria-hidden="true"></i>JavaScript</span>
-          <span class="chip"><i class="devicon-selenium-original" aria-hidden="true"></i>Selenium</span>
-          <span class="chip"><i class="devicon-git-plain" aria-hidden="true"></i>Git</span>
-        </div>
+        <div class="chips"><span class="chip"><i class="devicon-mysql-original"></i>MySQL</span><span class="chip"><i class="devicon-python-plain"></i>Python</span><span class="chip"><i class="devicon-php-plain"></i>PHP</span><span class="chip"><i class="devicon-javascript-plain"></i>JavaScript</span><span class="chip"><i class="devicon-selenium-original"></i>Selenium</span></div>
       </article>
-
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ STACK ============ -->
-<section id="stack">
-  <div class="wrap reveal">
-    <div class="kicker k-blue"><span>Stack</span></div>
+  <section id="skills" class="reveal">
+    <p class="label">Skills</p>
+    <h2>What I work with</h2>
+    <dl class="skills">
+      <div><dt>Controls &amp; automation</dt><dd class="chips"><span class="chip"><i class="devicon-dot-net-plain"></i>.NET</span><span class="chip"><i class="devicon-csharp-plain"></i>C# / WPF</span><span class="chip"><i class="devicon-visualstudio-plain"></i>Visual Studio</span><span class="chip">Ignition SCADA</span><span class="chip">Operator interfaces</span></dd></div>
+      <div><dt>Languages</dt><dd class="chips"><span class="chip"><i class="devicon-cplusplus-plain"></i>C++</span><span class="chip"><i class="devicon-c-original"></i>C</span><span class="chip"><i class="devicon-csharp-plain"></i>C#</span><span class="chip"><i class="devicon-python-plain"></i>Python</span><span class="chip"><i class="devicon-java-plain"></i>Java</span><span class="chip"><i class="devicon-typescript-plain"></i>TypeScript</span><span class="chip"><i class="devicon-javascript-plain"></i>JavaScript</span><span class="chip"><i class="devicon-php-plain"></i>PHP</span><span class="chip"><i class="devicon-bash-plain"></i>Bash</span><span class="chip"><i class="devicon-r-plain"></i>R</span><span class="chip">SQL</span></dd></div>
+      <div><dt>Databases</dt><dd class="chips"><span class="chip"><i class="devicon-microsoftsqlserver-plain"></i>SQL Server</span><span class="chip">SSMS</span><span class="chip">Dynamic SQL</span><span class="chip">Transactional SQL</span><span class="chip"><i class="devicon-postgresql-plain"></i>PostgreSQL</span><span class="chip"><i class="devicon-mysql-original"></i>MySQL</span><span class="chip"><i class="devicon-supabase-plain"></i>Supabase</span><span class="chip"><i class="devicon-neo4j-plain"></i>Neo4j</span><span class="chip"><i class="devicon-firebase-plain"></i>Firebase</span></dd></div>
+      <div><dt>Frameworks &amp; libraries</dt><dd class="chips"><span class="chip"><i class="devicon-react-original"></i>React</span><span class="chip"><i class="devicon-tailwindcss-original"></i>Tailwind CSS</span><span class="chip"><i class="devicon-fastapi-plain"></i>FastAPI</span><span class="chip"><i class="devicon-d3js-plain"></i>D3.js</span><span class="chip"><i class="devicon-pytorch-original"></i>PyTorch</span><span class="chip"><i class="devicon-scikitlearn-plain"></i>scikit-learn</span><span class="chip"><i class="devicon-pandas-plain"></i>pandas</span><span class="chip"><i class="devicon-numpy-plain"></i>NumPy</span><span class="chip"><i class="devicon-selenium-original"></i>Selenium</span><span class="chip">LangChain</span><span class="chip">OpenMPI</span></dd></div>
+      <div><dt>Tools &amp; systems</dt><dd class="chips"><span class="chip"><i class="devicon-git-plain"></i>Git</span><span class="chip"><i class="devicon-vscode-plain"></i>VS Code</span><span class="chip"><i class="devicon-linux-plain"></i>Linux</span><span class="chip"><i class="devicon-powershell-plain"></i>PowerShell</span><span class="chip"><i class="devicon-jupyter-plain"></i>Jupyter</span><span class="chip"><i class="devicon-vim-plain"></i>Vim</span><span class="chip">MISRA</span><span class="chip">SharePoint</span></dd></div>
+    </dl>
+  </section>
 
-    <div class="seam">
-      <div class="stack-row">
-        <h4>Languages</h4>
-        <div class="chips">
-          <span class="chip"><i class="devicon-cplusplus-plain" aria-hidden="true"></i>C++</span>
-          <span class="chip"><i class="devicon-c-original" aria-hidden="true"></i>C</span>
-          <span class="chip"><i class="devicon-csharp-plain" aria-hidden="true"></i>C#</span>
-          <span class="chip"><i class="devicon-python-plain" aria-hidden="true"></i>Python</span>
-          <span class="chip"><i class="devicon-java-plain" aria-hidden="true"></i>Java</span>
-          <span class="chip"><i class="devicon-typescript-plain" aria-hidden="true"></i>TypeScript</span>
-          <span class="chip"><i class="devicon-javascript-plain" aria-hidden="true"></i>JavaScript</span>
-          <span class="chip"><i class="devicon-html5-plain" aria-hidden="true"></i>HTML5</span>
-          <span class="chip"><i class="devicon-css3-plain" aria-hidden="true"></i>CSS3</span>
-          <span class="chip"><i class="devicon-php-plain" aria-hidden="true"></i>PHP</span>
-          <span class="chip"><i class="devicon-bash-plain" aria-hidden="true"></i>Bash</span>
-          <span class="chip"><i class="devicon-r-plain" aria-hidden="true"></i>R</span>
-          <span class="chip">SQL</span>
-        </div>
-      </div>
-
-      <div class="stack-row">
-        <h4>Controls &amp; automation</h4>
-        <div class="chips">
-          <span class="chip"><i class="devicon-dot-net-plain" aria-hidden="true"></i>.NET</span>
-          <span class="chip"><i class="devicon-csharp-plain" aria-hidden="true"></i>C# / WPF</span>
-          <span class="chip"><i class="devicon-visualstudio-plain" aria-hidden="true"></i>Visual Studio</span>
-          <span class="chip">Ignition SCADA</span>
-          <span class="chip">Operator interfaces</span>
-        </div>
-      </div>
-
-      <div class="stack-row">
-        <h4>Databases &amp; SQL</h4>
-        <div class="chips">
-          <span class="chip"><i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i>MS SQL Server</span>
-          <span class="chip">SSMS</span>
-          <span class="chip">Dynamic SQL</span>
-          <span class="chip">Transactional SQL</span>
-          <span class="chip"><i class="devicon-postgresql-plain" aria-hidden="true"></i>PostgreSQL</span>
-          <span class="chip"><i class="devicon-mysql-original" aria-hidden="true"></i>MySQL</span>
-          <span class="chip"><i class="devicon-supabase-plain" aria-hidden="true"></i>Supabase</span>
-          <span class="chip"><i class="devicon-neo4j-plain" aria-hidden="true"></i>Neo4j AuraDB</span>
-          <span class="chip"><i class="devicon-firebase-plain" aria-hidden="true"></i>Firebase</span>
-        </div>
-      </div>
-
-      <div class="stack-row">
-        <h4>Frameworks &amp; libraries</h4>
-        <div class="chips">
-          <span class="chip"><i class="devicon-react-original" aria-hidden="true"></i>React</span>
-          <span class="chip"><i class="devicon-tailwindcss-original" aria-hidden="true"></i>TailwindCSS</span>
-          <span class="chip"><i class="devicon-fastapi-plain" aria-hidden="true"></i>FastAPI</span>
-          <span class="chip"><i class="devicon-d3js-plain" aria-hidden="true"></i>D3.js</span>
-          <span class="chip"><i class="devicon-pytorch-original" aria-hidden="true"></i>PyTorch</span>
-          <span class="chip"><i class="devicon-scikitlearn-plain" aria-hidden="true"></i>Scikit-learn</span>
-          <span class="chip"><i class="devicon-pandas-plain" aria-hidden="true"></i>Pandas</span>
-          <span class="chip"><i class="devicon-numpy-plain" aria-hidden="true"></i>NumPy</span>
-          <span class="chip"><i class="devicon-matplotlib-plain" aria-hidden="true"></i>Matplotlib</span>
-          <span class="chip"><i class="devicon-selenium-original" aria-hidden="true"></i>Selenium</span>
-          <span class="chip">BeautifulSoup4</span>
-          <span class="chip">OpenMPI</span>
-          <span class="chip">LangChain</span>
-        </div>
-      </div>
-
-      <div class="stack-row">
-        <h4>Tools &amp; systems</h4>
-        <div class="chips">
-          <span class="chip"><i class="devicon-git-plain" aria-hidden="true"></i>Git</span>
-          <span class="chip"><i class="devicon-vscode-plain" aria-hidden="true"></i>VS Code</span>
-          <span class="chip"><i class="devicon-androidstudio-plain" aria-hidden="true"></i>Android Studio</span>
-          <span class="chip"><i class="devicon-vim-plain" aria-hidden="true"></i>Vim</span>
-          <span class="chip"><i class="devicon-eclipse-plain" aria-hidden="true"></i>Eclipse</span>
-          <span class="chip"><i class="devicon-jupyter-plain" aria-hidden="true"></i>Jupyter</span>
-          <span class="chip"><i class="devicon-linux-plain" aria-hidden="true"></i>Linux / Unix</span>
-          <span class="chip"><i class="devicon-powershell-plain" aria-hidden="true"></i>PowerShell</span>
-          <span class="chip">MISRA</span>
-          <span class="chip">SharePoint</span>
-          <span class="chip">Microsoft 365</span>
-        </div>
-      </div>
+  <section id="education" class="reveal">
+    <p class="label">Education</p>
+    <h2>Background</h2>
+    <div class="box">
+      <div class="job-head"><h3>Salisbury University <span class="honor">Cum laude</span></h3><span class="when">Aug. 2023 – May 2026</span></div>
+      <p class="org">B.S. in Computer Science <span>· Minors in Mathematics and Data Science · GPA 3.5</span></p>
+      <p class="sub">Coursework</p>
+      <div class="chips"><span class="chip">High-Performance Computing</span><span class="chip">Operating Systems</span><span class="chip">Software Engineering</span><span class="chip">Artificial Intelligence</span><span class="chip">Database Design</span><span class="chip">Theory of Computation</span><span class="chip">Data Structures &amp; Algorithms</span></div>
     </div>
-  </div>
-</section>
-
-<!-- ============ EDUCATION ============ -->
-<section id="education">
-  <div class="wrap reveal">
-    <div class="kicker"><span>Education</span></div>
-
-    <div class="edu-head">
-      <div>
-        <h3>Salisbury University</h3>
-        <div class="role-org">
-          B.S. Computer Science — Minors in Mathematics &amp; Data Science
-          <span class="tag-now">Cum laude</span>
-        </div>
-      </div>
-      <div>
-        <span class="mono">Aug. 2023 — May 2026</span>
-        <span class="mono" style="display:block;margin-top:5px">GPA 3.5</span>
-      </div>
-    </div>
-
-    <h4 class="mono" style="margin-bottom:13px">Coursework</h4>
-    <div class="chips" style="margin-top:0">
-      <span class="chip">High-Performance Computing</span><span class="chip">Operating Systems</span>
-      <span class="chip">Software Engineering</span><span class="chip">Artificial Intelligence</span>
-      <span class="chip">Database Design &amp; Implementation</span><span class="chip">Theory of Computation</span>
-      <span class="chip">Data Structures &amp; Algorithms</span>
-    </div>
-
-    <h4 class="mono" style="margin:30px 0 13px">Activities</h4>
-    <ul class="list">
-      <li>NCAA Division III Men's Swimming</li>
-      <li>Upsilon Pi Epsilon Computer Science Honor Society — Vice President</li>
-      <li>Pi Mu Epsilon Mathematics Honor Society</li>
-      <li>Chi Alpha Sigma College Athletics Honor Society</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ HONORS ============ -->
-<section id="honors">
-  <div class="wrap reveal">
-    <div class="kicker k-blue"><span>Honors</span></div>
-    <article class="entry">
-      <div class="entry-meta"><span class="mono">2015 — 2023</span></div>
-      <div>
-        <h3>Eagle Scout</h3>
-        <div class="role-org">Boy Scouts of America</div>
-        <ul class="list">
-          <li>Raised $3,000 and led over 30 volunteers to construct an outdoor education facility.</li>
-          <li>Logged over 200 service hours across the project.</li>
+    <div class="pair">
+      <div class="box">
+        <p class="sub">Activities</p>
+        <ul class="bullets">
+          <li>NCAA Division III men's swimming</li>
+          <li>Vice President, Upsilon Pi Epsilon computer science honor society</li>
+          <li>Pi Mu Epsilon mathematics honor society</li>
+          <li>Chi Alpha Sigma athletics honor society</li>
         </ul>
       </div>
-    </article>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section id="contact">
-  <div class="wrap reveal">
-    <div class="kicker"><span>Contact</span></div>
-    <p class="lede">Happy to talk shop about controls, automation, and systems software. Email is the fastest way to reach me.</p>
-    <div class="icon-row">
-      <a class="icon-chip" href="mailto:ncorcoran771@gmail.com">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 4.8-8-4.8V6l8 4.8L20 6z"/></svg>
-        ncorcoran771@gmail.com
-      </a>
-      <a class="icon-chip" href="tel:+14102926293">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1z"/></svg>
-        410-292-6293
-      </a>
-      <a class="icon-chip" href="https://github.com/ncorcoran771" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.09 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.4-1.28.74-1.57-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-        github.com/ncorcoran771
-      </a>
-      <a class="icon-chip" href="https://linkedin.com/in/nicholas-corcoran1" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 21h5.16V9.2H2.4zm7.42-11.8H14.8v1.62h.07c.69-1.24 2.37-2.55 4.88-2.55 5.22 0 6.18 3.3 6.18 7.6V21h-5.15v-5.9c0-1.4-.03-3.22-2.04-3.22-2.05 0-2.36 1.53-2.36 3.11V21H9.82z"/></svg>
-        linkedin.com/in/nicholas-corcoran1
-      </a>
+      <div class="box">
+        <p class="sub orange">Eagle Scout · 2015 – 2023</p>
+        <ul class="bullets">
+          <li>Raised $3,000 and led over 30 volunteers to build an outdoor education facility.</li>
+          <li>Logged over 200 service hours on the project.</li>
+        </ul>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <footer>
+    <span>Happy to talk shop about controls, automation, and systems software.</span>
+    <span>Updated October 2026</span>
+  </footer>
 </main>
-
-<footer>
-  <div class="wrap foot-inner">
-    <span class="mono">Nicholas Corcoran</span>
-    <span class="mono">Salisbury, MD</span>
-    <span class="mono">Updated Aug. 2026</span>
-  </div>
-</footer>
+</div>
 
 <script>
 (function () {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
 
-  /* scroll reveal — fires once per element */
-  var targets = document.querySelectorAll('.reveal');
+  function countUp(el) {
+    var target = parseFloat(el.dataset.count), suffix = el.dataset.suffix || '';
+    var decimals = (el.dataset.count.split('.')[1] || '').length, start = null;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / 1400, 1), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
   if (reduced || !('IntersectionObserver' in window)) {
-    targets.forEach(function (el) { el.classList.add('is-in'); });
+    reveals.forEach(function (el) { el.classList.add('in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+        io.unobserve(e.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    targets.forEach(function (el) { io.observe(el); });
+    }, { threshold: 0.1 });
+    reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* nav marks the section you're reading */
-  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
-  var map = {};
-  links.forEach(function (a) {
-    var el = document.querySelector(a.getAttribute('href'));
-    if (el) { map[el.id] = a; }
-  });
+  /* Sidebar highlights the section in view */
+  var links = document.querySelectorAll('.nav a');
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          links.forEach(function (a) { a.classList.remove('active'); });
-          if (map[e.target.id]) { map[e.target.id].classList.add('active'); }
-        }
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
       });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    Object.keys(map).forEach(function (id) { spy.observe(document.getElementById(id)); });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
   }
-
-  /* signature moment — the trace draws itself once, then stays put */
-  var sig = document.getElementById('sig');
-  if (sig && !reduced) {
-    var len = sig.getTotalLength();
-    sig.style.strokeDasharray = len;
-    sig.style.strokeDashoffset = len;
-    sig.getBoundingClientRect();
-    sig.style.transition = 'stroke-dashoffset 2.6s cubic-bezier(.22,.61,.36,1)';
-    requestAnimationFrame(function () { sig.style.strokeDashoffset = '0'; });
-  }
+  window.addEventListener('beforeprint', function () { reveals.forEach(function (el) { el.classList.add('in'); }); });
 })();
 </script>
 </body>
